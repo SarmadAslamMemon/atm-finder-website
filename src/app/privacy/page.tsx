@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
+  openGraph: {
+    title: "Privacy Policy | ATM Finder Pakistan",
+    description:
+      "Understand how ATM Finder Pakistan handles location data, guest mode, and cloud account sync securely.",
+    url: "https://atmfinder.varbox.dev/privacy",
+  },
 };
 
 export default function PrivacyPage() {

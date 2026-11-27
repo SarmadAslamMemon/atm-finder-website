@@ -5,9 +5,15 @@ import { ArrowLeft, ShieldAlert } from "lucide-react";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service and non-affiliation disclaimers for the ATM Finder Pakistan application and website.",
+    "Review the official Terms of Service and bank non-affiliation disclaimers for ATM Finder Pakistan. Learn about data usage rules and community guidelines.",
   alternates: {
     canonical: "/terms",
+  },
+  openGraph: {
+    title: "Terms of Service | ATM Finder Pakistan",
+    description:
+      "Official Terms of Service, disclaimer policies, and platform usage guidelines for ATM Finder Pakistan.",
+    url: "https://atmfinder.varbox.dev/terms",
   },
 };
 

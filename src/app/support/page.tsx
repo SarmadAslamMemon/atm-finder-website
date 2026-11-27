@@ -5,9 +5,15 @@ import { ArrowLeft, Mail, HelpCircle, MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "Support & Help Center",
   description:
-    "Get support, report incorrect ATM locations, or submit inquiries for ATM Finder Pakistan (dev.varbox.atmfinder).",
+    "Need assistance or spotted an outdated ATM? Contact the ATM Finder Pakistan support team for technical help, bug reports, and partner bank location inquiries.",
   alternates: {
     canonical: "/support",
+  },
+  openGraph: {
+    title: "Support & Help Center | ATM Finder Pakistan",
+    description:
+      "Contact support, report missing ATM branches, or submit inquiries for ATM Finder Pakistan.",
+    url: "https://atmfinder.varbox.dev/support",
   },
 };
 
