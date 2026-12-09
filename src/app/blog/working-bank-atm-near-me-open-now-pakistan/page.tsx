@@ -33,14 +33,14 @@ export const metadata: Metadata = {
 };
 
 const MAJOR_NETWORKS = [
-  { name: "HBL", count: "2,100+ ATMs", logo: "/images/banks/bank_hbl.jpg" },
-  { name: "Meezan Bank", count: "1,300+ ATMs", logo: "/images/banks/bank_meezan.jpg" },
-  { name: "UBL", count: "1,400+ ATMs", logo: "/images/banks/bank_ubl.jpg" },
-  { name: "MCB Bank", count: "1,450+ ATMs", logo: "/images/banks/bank_mcb.jpg" },
-  { name: "Bank Alfalah", count: "950+ ATMs", logo: "/images/banks/bank_alfalah.jpg" },
-  { name: "Askari Bank", count: "600+ ATMs", logo: "/images/banks/bank_askari.jpg" },
+  { name: "HBL", slug: "hbl", count: "2,300+ ATMs", logo: "/images/banks/bank_hbl.jpg" },
+  { name: "Meezan Bank", slug: "meezan-bank", count: "1,376+ ATMs", logo: "/images/banks/bank_meezan.jpg" },
+  { name: "Bank AL Habib", slug: "bank-al-habib", count: "1,230+ ATMs", logo: "/images/banks/bank_alhabib.jpg" },
+  { name: "UBL", slug: "ubl", count: "1,100+ ATMs", logo: "/images/banks/bank_ubl.jpg" },
   { name: "Allied Bank", count: "1,550+ ATMs", logo: "/images/banks/bank_allied.jpg" },
   { name: "National Bank", count: "1,500+ ATMs", logo: "/images/banks/bank_nbp.jpg" },
+  { name: "MCB Bank", count: "1,450+ ATMs", logo: "/images/banks/bank_mcb.jpg" },
+  { name: "Bank Alfalah", count: "950+ ATMs", logo: "/images/banks/bank_alfalah.jpg" },
 ];
 
 const FAQ_ITEMS = [
@@ -50,11 +50,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does 1-Link charge for withdrawing from another bank's ATM?",
-    a: "Under State Bank of Pakistan (SBP) regulations, withdrawing cash from another bank's ATM via the 1-Link network incurs an Inter-Bank Fund Transfer / off-us ATM withdrawal fee of Rs. 23.44 per transaction. Using your own bank's ATM is always 100% free.",
+    a: "Under 2026 Schedules of Bank Charges across Meezan Bank, HBL, Bank AL Habib, and UBL, withdrawing cash from another bank's ATM via the 1LINK network costs Rs. 35 per transaction (plus Rs. 4.67–Rs. 5 for 1LINK balance inquiries). Using your own bank's ATM is free.",
   },
   {
     q: "What should I do if an ATM in Pakistan swallows my debit card?",
-    a: "Immediately call your bank's 24/7 emergency helpline number while standing near the machine to temporarily block your card. If the ATM is attached to an open bank branch, contact the branch operations manager with your original CNIC to retrieve the card once cleared.",
+    a: "Immediately call your bank's 24/7 emergency helpline number while standing near the machine (or use your bank's mobile app) to block your card. If the ATM is attached to an open bank branch, contact the branch operations manager with your original CNIC to retrieve the card once cleared.",
   },
   {
     q: "How can I check if an ATM has cash before driving there?",
@@ -235,26 +235,44 @@ export default function WorkingAtmArticlePage() {
                   Major Bank ATM Networks in Pakistan:
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {MAJOR_NETWORKS.map((bank) => (
-                    <div
-                      key={bank.name}
-                      className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-canvas-border shadow-2xs"
-                    >
-                      <div className="relative h-7 w-7 flex-shrink-0 overflow-hidden rounded-md border border-canvas-border">
-                        <Image
-                          src={bank.logo}
-                          alt={bank.name}
-                          width={28}
-                          height={28}
-                          className="h-full w-full object-cover"
-                        />
+                  {MAJOR_NETWORKS.map((bank) => {
+                    const cardInner = (
+                      <>
+                        <div className="relative h-7 w-7 flex-shrink-0 overflow-hidden rounded-md border border-canvas-border">
+                          <Image
+                            src={bank.logo}
+                            alt={bank.name}
+                            width={28}
+                            height={28}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-ink-950 truncate">
+                            {bank.name}
+                          </div>
+                          <div className="text-[10px] text-ink-400">{bank.count}</div>
+                        </div>
+                      </>
+                    );
+
+                    return bank.slug ? (
+                      <Link
+                        key={bank.name}
+                        href={`/banks/${bank.slug}`}
+                        className="flex items-center gap-2.5 rounded-xl border border-brand-200 bg-white p-2 shadow-2xs transition hover:border-brand-400 hover:bg-brand-50/40"
+                      >
+                        {cardInner}
+                      </Link>
+                    ) : (
+                      <div
+                        key={bank.name}
+                        className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-canvas-border shadow-2xs"
+                      >
+                        {cardInner}
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-ink-950 truncate">{bank.name}</div>
-                        <div className="text-[10px] text-ink-400">{bank.count}</div>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </section>

@@ -144,18 +144,42 @@ export default function RootLayout({
                     </li>
                     <li>
                       <Link
-                        href="/#radar"
+                        href="/banks"
                         className="transition hover:text-brand-600"
                       >
-                        Radar
+                        Bank ATM Limits (2026)
                       </Link>
                     </li>
                     <li>
                       <Link
-                        href="/#faq"
+                        href="/banks/meezan-bank"
                         className="transition hover:text-brand-600"
                       >
-                        FAQ
+                        Meezan Bank ATM Limits
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/hbl"
+                        className="transition hover:text-brand-600"
+                      >
+                        HBL ATM Limits &amp; UAN
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/bank-al-habib"
+                        className="transition hover:text-brand-600"
+                      >
+                        Bank AL Habib ATM Limits
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/ubl"
+                        className="transition hover:text-brand-600"
+                      >
+                        UBL Biometric &amp; ATM Limits
                       </Link>
                     </li>
                     <li>

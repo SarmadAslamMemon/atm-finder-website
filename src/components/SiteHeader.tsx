@@ -9,7 +9,7 @@ const PLAY_STORE_URL =
 
 const LINKS = [
   { href: "/#features", label: "Features" },
-  { href: "/#banks", label: "Banks" },
+  { href: "/banks", label: "Banks" },
   { href: "/#radar", label: "Radar" },
   { href: "/blog", label: "Guides" },
   { href: "/#urdu", label: "Language" },

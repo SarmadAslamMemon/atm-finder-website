@@ -5,7 +5,7 @@ import { Calculator, ArrowRight, ShieldAlert, Sparkles, TrendingDown } from "luc
 
 export default function InteractiveFeeCalculator() {
   const [withdrawals, setWithdrawals] = useState<number>(4);
-  const feePerTransaction = 23.44;
+  const feePerTransaction = 35;
 
   const monthlyCost = Math.round(withdrawals * feePerTransaction);
   const yearlyCost = Math.round(monthlyCost * 12);
@@ -14,15 +14,15 @@ export default function InteractiveFeeCalculator() {
     <div className="rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50/70 via-white to-canvas-soft p-6 sm:p-8 shadow-sm">
       <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">
         <Calculator className="h-4 w-4" />
-        <span>Interactive 1-Link Fee Calculator</span>
+        <span>Interactive 1-Link Fee Calculator (2026 SOC)</span>
       </div>
       <h3 className="text-xl sm:text-2xl font-extrabold text-ink-950 tracking-tight">
         Calculate Your Annual 1-Link Fee Loss
       </h3>
       <p className="mt-1.5 text-sm text-ink-500 leading-relaxed">
-        State Bank of Pakistan (SBP) sets the off-us inter-bank ATM withdrawal fee at{" "}
-        <strong className="text-ink-950">Rs. 23.44</strong> per transaction. See what you lose by
-        using other banks&apos; machines.
+        Under 2026 Schedules of Bank Charges (Meezan, HBL, UBL, Bank AL Habib), off-us 1LINK ATM
+        cash withdrawals cost <strong className="text-ink-950">Rs. 35</strong> per transaction. See
+        what you lose by using other banks&apos; machines.
       </p>
 
       {/* Slider Control */}
@@ -62,7 +62,7 @@ export default function InteractiveFeeCalculator() {
           <div className="mt-1 text-2xl sm:text-3xl font-extrabold text-ink-950">
             Rs. {monthlyCost.toLocaleString()}
           </div>
-          <span className="text-[11px] text-ink-400">({withdrawals} × Rs. 23.44)</span>
+          <span className="text-[11px] text-ink-400">({withdrawals} × Rs. {feePerTransaction})</span>
         </div>
 
         <div className="rounded-2xl border border-red-200 bg-red-50/60 p-5">

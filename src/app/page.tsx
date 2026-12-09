@@ -15,6 +15,10 @@ import InteractiveFaqAccordion, {
   type FaqItem,
 } from "@/components/InteractiveFaqAccordion";
 import LanguageRadiusPreview from "@/components/LanguageRadiusPreview";
+import {
+  PAKISTAN_BANK_PROFILES,
+  PROFILE_SLUG_BY_BANK_NAME,
+} from "@/data/pakistanBanks";
 
 const SITE_URL = "https://atmfinder.varbox.dev/";
 const PLAY_STORE_URL =
@@ -76,7 +80,7 @@ const FEATURED_GUIDES = [
     title:
       "How to Find Working Bank ATMs Near You Open Now in Pakistan",
     summary:
-      "Why branch-attached ATMs stay stocked longer on salary days, how to check live cash availability, and how to avoid Rs. 23.44 1LINK inter-bank fees.",
+      "Why branch-attached ATMs stay stocked longer on salary days, how to check live cash availability, and how to avoid Rs. 35 1LINK inter-bank fees.",
   },
   {
     href: "/blog/cash-deposit-machine-cdm-near-me-pakistan",
@@ -85,7 +89,7 @@ const FEATURED_GUIDES = [
     title:
       "Cash Deposit Machines (CDM) in Pakistan: Deposit Cash 24/7 Without Queues",
     summary:
-      "Compare Meezan, HBL, UBL, and Bank Alfalah CDM limits, cardless CNIC deposit steps, and accepted Rs. 500, Rs. 1,000, and Rs. 5,000 notes.",
+      "Compare Meezan, HBL, Bank AL Habib, and UBL CDM rules, cardless CNIC deposit steps, and accepted Rs. 500, Rs. 1,000, and Rs. 5,000 notes.",
   },
 ];
 
@@ -93,7 +97,7 @@ const FEATURES = [
   {
     title: "Nearby ATMs & Bank Filter",
     description:
-      "Map every branch ATM, standalone vestibule, and mobile wallet cash point within 1–20 km. Filter by your own bank to skip Rs. 23.44 1LINK off-us withdrawal fees.",
+      "Map every branch ATM, standalone vestibule, and mobile wallet cash point within 1–20 km. Filter by your own bank to skip Rs. 35 1LINK off-us withdrawal fees.",
     icon: MapPin,
     tone: "bg-pastel-sand",
   },
@@ -124,7 +128,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "How does filtering by my bank save 1LINK ATM withdrawal charges?",
-    a: "Under State Bank of Pakistan (SBP) schedule of charges, withdrawing cash from another bank's ATM over the 1LINK switch costs Rs. 23.44 per transaction, whereas withdrawals from your own bank's ATM are completely free. Filtering the map by your home bank locates the nearest fee-free machine in seconds.",
+    a: "Under 2026 Schedules of Bank Charges across Meezan Bank, HBL, Bank AL Habib, and UBL, withdrawing cash from another bank's ATM over the 1LINK switch costs Rs. 35 per transaction (plus Rs. 4.67–Rs. 5 for 1LINK balance inquiries), whereas withdrawals from your own bank's ATM are free. Filtering the map by your home bank locates the nearest fee-free machine in seconds.",
   },
   {
     q: "Can I locate 24/7 Cash Deposit Machines (CDMs) and biometric ATMs?",
@@ -674,20 +678,112 @@ export default function HomePage() {
                 Covered 1LINK Banks, Islamic Banks &amp; Cash Points
               </h3>
               <ul className="mt-4 flex flex-wrap justify-center gap-2">
-                {BANK_LIST.map((bank) => (
-                  <li
-                    key={bank.name}
-                    className="rounded-full border border-canvas-border bg-white px-3 py-1 text-xs font-medium text-ink-700"
-                  >
-                    {bank.fullName}
-                  </li>
-                ))}
+                {BANK_LIST.map((bank) => {
+                  const profileSlug = PROFILE_SLUG_BY_BANK_NAME[bank.name];
+                  return (
+                    <li key={bank.name}>
+                      {profileSlug ? (
+                        <Link
+                          href={`/banks/${profileSlug}`}
+                          className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold text-brand-600 transition hover:border-brand-400 hover:bg-brand-50"
+                        >
+                          <span>{bank.fullName}</span>
+                          <span aria-hidden>→</span>
+                        </Link>
+                      ) : (
+                        <span className="inline-block rounded-full border border-canvas-border bg-white px-3 py-1 text-xs font-medium text-ink-700">
+                          {bank.fullName}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-ink-400">
-                Filter by your issuing bank to avoid Rs. 23.44 off-us 1LINK
+                Filter by your issuing bank to avoid Rs. 35 off-us 1LINK
                 charges. Bank trademarks and logos belong to their respective
                 institutions; listing does not imply partnership or endorsement.
               </p>
+            </div>
+
+            {/* Verified 2026 Official Bank ATM Specs & Helplines Reference Table */}
+            <div className="mx-auto mt-6 max-w-4xl overflow-hidden rounded-3xl border border-canvas-border bg-white shadow-xs">
+              <div className="flex flex-col gap-2 border-b border-canvas-border px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                <div>
+                  <h3 className="text-base font-extrabold tracking-tight text-ink-950 sm:text-lg">
+                    2026 Bank ATM Withdrawal Limits, 1LINK Fees &amp; Helplines
+                  </h3>
+                  <p className="text-xs text-ink-500">
+                    Compiled from official Jul–Dec 2026 Schedules of Bank
+                    Charges.
+                  </p>
+                </div>
+                <Link
+                  href="/banks"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-600 transition hover:text-brand-700"
+                >
+                  <span>Full bank comparison</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-canvas-border bg-canvas-soft/80 text-[11px] font-bold uppercase tracking-wider text-ink-600">
+                      <th className="px-6 py-3">Bank</th>
+                      <th className="px-4 py-3">ATMs &amp; Branches</th>
+                      <th className="px-4 py-3">Daily ATM Limit</th>
+                      <th className="px-4 py-3">1LINK Off-Us Fee</th>
+                      <th className="px-6 py-3">24/7 Helpline</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-canvas-border">
+                    {PAKISTAN_BANK_PROFILES.map((bank) => (
+                      <tr
+                        key={bank.slug}
+                        className="transition hover:bg-canvas-soft/40"
+                      >
+                        <td className="px-6 py-3.5 font-extrabold text-ink-950">
+                          <Link
+                            href={`/banks/${bank.slug}`}
+                            className="inline-flex items-center gap-2.5 transition hover:text-brand-600"
+                          >
+                            <Image
+                              src={bank.logo}
+                              alt={bank.shortName}
+                              width={28}
+                              height={28}
+                              className="h-7 w-7 rounded-lg border border-canvas-border object-cover"
+                            />
+                            <span>{bank.shortName}</span>
+                          </Link>
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-ink-600">
+                          <span className="font-semibold text-ink-900">
+                            {bank.atmsCount}
+                          </span>{" "}
+                          · {bank.branchesCount}
+                        </td>
+                        <td className="px-4 py-3.5 font-bold text-ink-900">
+                          {bank.minDailyAtmLimit} – {bank.maxDailyAtmLimit}
+                        </td>
+                        <td className="px-4 py-3.5 font-semibold text-ink-700">
+                          {bank.offUs1LinkFee}
+                        </td>
+                        <td className="px-6 py-3.5 font-bold text-brand-600">
+                          <a
+                            href={`tel:${bank.helplineDial}`}
+                            className="hover:underline"
+                          >
+                            {bank.helplineDisplay}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>

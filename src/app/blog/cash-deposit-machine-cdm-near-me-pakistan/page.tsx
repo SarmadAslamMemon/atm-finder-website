@@ -327,7 +327,13 @@ export default function CdmGuideArticlePage() {
               <h2 className="text-base font-bold text-ink-950 mb-3">
                 Related Pakistan Banking Resources
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2 text-sm">
+              <div className="grid gap-3 sm:grid-cols-3 text-sm">
+                <Link
+                  href="/banks"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  2026 Bank ATM Withdrawal Limits &amp; Helplines (Meezan, HBL, BAHL, UBL) →
+                </Link>
                 <Link
                   href="/blog/working-bank-atm-near-me-open-now-pakistan"
                   className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
