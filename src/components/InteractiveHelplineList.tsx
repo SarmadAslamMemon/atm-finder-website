@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { PhoneCall, Copy, Check } from "lucide-react";
 
 interface Helpline {
   bank: string;
+  slug?: string;
   number: string;
   dialNumber: string;
   notes: string;
@@ -15,23 +17,34 @@ interface Helpline {
 const HELPLINES: Helpline[] = [
   {
     bank: "HBL (Habib Bank)",
+    slug: "hbl",
     number: "021-111-111-425",
     dialNumber: "021111111425",
-    notes: "24/7 ATM card block & dispute desk",
+    notes: "24/7 PhoneBanking & HBL Mobile card block",
     logo: "/images/banks/bank_hbl.jpg",
   },
   {
     bank: "Meezan Bank",
-    number: "021-111-331-336",
-    dialNumber: "021111331336",
-    notes: "Immediate biometric & card block",
+    slug: "meezan-bank",
+    number: "021-111-331-331",
+    dialNumber: "021111331331",
+    notes: "Also 111-331-332 · 24/7 card & biometric block",
     logo: "/images/banks/bank_meezan.jpg",
   },
   {
+    bank: "Bank AL Habib",
+    slug: "bank-al-habib",
+    number: "021-111-014-014",
+    dialNumber: "021111014014",
+    notes: "24/7 Call Center & AL Habib Mobile card block",
+    logo: "/images/banks/bank_alhabib.jpg",
+  },
+  {
     bank: "UBL (United Bank)",
+    slug: "ubl",
     number: "021-111-825-888",
     dialNumber: "021111825888",
-    notes: "24/7 ATM transaction support",
+    notes: "24/7 Contact Center & UBL Digital App support",
     logo: "/images/banks/bank_ubl.jpg",
   },
   {
@@ -47,13 +60,6 @@ const HELPLINES: Helpline[] = [
     dialNumber: "021111225111",
     notes: "24/7 customer service & ATM help",
     logo: "/images/banks/bank_alfalah.jpg",
-  },
-  {
-    bank: "Askari Bank",
-    number: "051-111-000-787",
-    dialNumber: "051111000787",
-    notes: "Emergency card stoppage helpline",
-    logo: "/images/banks/bank_askari.jpg",
   },
 ];
 
@@ -101,7 +107,18 @@ export default function InteractiveHelplineList() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold text-sm text-ink-950 truncate">{h.bank}</div>
+                  <div className="font-bold text-sm text-ink-950 truncate">
+                    {h.slug ? (
+                      <Link
+                        href={`/banks/${h.slug}`}
+                        className="underline decoration-brand-200 underline-offset-2 transition hover:text-brand-600"
+                      >
+                        {h.bank}
+                      </Link>
+                    ) : (
+                      h.bank
+                    )}
+                  </div>
                   {/* Clean human font — NOT vibe/terminal monospace */}
                   <div className="font-sans text-[15px] font-extrabold text-ink-900 tracking-normal mt-0.5">
                     {h.number}

@@ -44,18 +44,16 @@ export const metadata: Metadata = {
     "JazzCash agent locator",
     "Easypaisa cash point",
   ],
-  alternates: { canonical: "/" },
   verification: {
     google: "cztur1qtgPpApMcXqAUw9BF8bPr_EvWbVV-xgGffggE",
   },
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: "https://atmfinder.varbox.dev",
     siteName: "ATM Finder Pakistan",
     title: "ATM Finder Pakistan | Find Working ATMs & Cash Availability",
     description:
-      "Locate working ATMs, verify recent community cash availability, and find 24/7 biometric cash points across 20+ Pakistani banks.",
+      "Locate working ATMs, verify recent community cash availability, and find 24/7 biometric cash points across 23+ Pakistani banks.",
     images: [
       {
         url: "/images/brand/app_logo.png",
@@ -88,12 +86,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jakarta.variable} ${urdu.variable}`}>
-      <head>
-        <meta
-          name="google-site-verification"
-          content="cztur1qtgPpApMcXqAUw9BF8bPr_EvWbVV-xgGffggE"
-        />
-      </head>
       <body className="min-h-screen flex flex-col font-sans antialiased bg-white text-ink-950 pb-24 sm:pb-0">
         <SiteHeader />
 
@@ -152,18 +144,42 @@ export default function RootLayout({
                     </li>
                     <li>
                       <Link
-                        href="/#radar"
+                        href="/banks"
                         className="transition hover:text-brand-600"
                       >
-                        Radar
+                        Bank ATM Limits (2026)
                       </Link>
                     </li>
                     <li>
                       <Link
-                        href="/#faq"
+                        href="/banks/meezan-bank"
                         className="transition hover:text-brand-600"
                       >
-                        FAQ
+                        Meezan Bank ATM Limits
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/hbl"
+                        className="transition hover:text-brand-600"
+                      >
+                        HBL ATM Limits &amp; UAN
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/bank-al-habib"
+                        className="transition hover:text-brand-600"
+                      >
+                        Bank AL Habib ATM Limits
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/banks/ubl"
+                        className="transition hover:text-brand-600"
+                      >
+                        UBL Biometric &amp; ATM Limits
                       </Link>
                     </li>
                     <li>
@@ -172,6 +188,22 @@ export default function RootLayout({
                         className="transition hover:text-brand-600"
                       >
                         Guides &amp; Blog
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/blog/working-bank-atm-near-me-open-now-pakistan"
+                        className="transition hover:text-brand-600"
+                      >
+                        Working ATMs Guide
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/blog/cash-deposit-machine-cdm-near-me-pakistan"
+                        className="transition hover:text-brand-600"
+                      >
+                        24/7 CDM Deposit Guide
                       </Link>
                     </li>
                   </ul>
@@ -230,6 +262,16 @@ export default function RootLayout({
                         support@varbox.dev
                       </a>
                     </li>
+                    <li>
+                      <a
+                        href={PLAY_STORE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition hover:text-brand-600"
+                      >
+                        Google Play Store
+                      </a>
+                    </li>
                     <li className="pt-1">
                       <code className="rounded-md bg-canvas-soft px-2 py-1 font-mono text-[10px] text-ink-500">
                         dev.varbox.atmfinder
@@ -241,7 +283,20 @@ export default function RootLayout({
             </div>
 
             <div className="mt-10 flex flex-col gap-3 border-t border-canvas-border pt-6 text-xs text-ink-400 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
-              <p>© 2026 ATM Finder Pakistan. Built by VarBox.</p>
+              <p>
+                © 2026{" "}
+                <Link href="/" className="font-medium text-ink-500 hover:text-brand-600">
+                  ATM Finder Pakistan
+                </Link>
+                . Built by{" "}
+                <a
+                  href="https://varbox.dev/"
+                  className="font-medium text-ink-500 hover:text-brand-600"
+                >
+                  VarBox
+                </a>
+                .
+              </p>
               <p className="max-w-lg leading-relaxed sm:text-right">
                 Independent directory — not affiliated with banks, 1LINK, SBP,
                 or Google. Trademarks belong to their owners.

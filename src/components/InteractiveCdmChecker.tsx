@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CheckCircle2, XCircle, Building2, Banknote } from "lucide-react";
 
 interface BankCdmInfo {
   name: string;
+  slug?: string;
   logo: string;
   cardless: boolean;
   dailyLimit: string;
@@ -17,39 +19,43 @@ interface BankCdmInfo {
 const BANKS: BankCdmInfo[] = [
   {
     name: "Meezan Bank",
+    slug: "meezan-bank",
     logo: "/images/banks/bank_meezan.jpg",
     cardless: true,
     dailyLimit: "Rs. 250,000 / day",
     notesPerInsert: "Up to 100 notes per drop",
     fees: "Free (Instant Credit)",
-    notes: "Largest Islamic CDM network in Pakistan. Requires valid CNIC for cardless deposits.",
+    notes: "1,376+ ATMs & CDMs across 380+ cities. Requires valid CNIC for cardless deposits.",
   },
   {
     name: "HBL (Habib Bank)",
+    slug: "hbl",
     logo: "/images/banks/bank_hbl.jpg",
     cardless: true,
     dailyLimit: "Rs. 200,000 / day",
     notesPerInsert: "Up to 200 notes per drop",
     fees: "Free for HBL accounts",
-    notes: "Available in major commercial hub branches. Real-time Konnect wallet funding.",
+    notes: "Cash & Cheque Deposit Machines (CCDMs) across 2,300+ self-service terminals.",
   },
   {
-    name: "Bank Alfalah",
-    logo: "/images/banks/bank_alfalah.jpg",
+    name: "Bank AL Habib",
+    slug: "bank-al-habib",
+    logo: "/images/banks/bank_alhabib.jpg",
     cardless: true,
-    dailyLimit: "Rs. 200,000 / day",
+    dailyLimit: "As per BAHL account tier",
     notesPerInsert: "Up to 100 notes per drop",
-    fees: "Free",
-    notes: "Accepts utility bill deposits, credit card payments, and account deposits.",
+    fees: "Free (Instant SMS Receipt)",
+    notes: "Instant beneficiary credit, printed depositor slip, and SMS alert to account holder.",
   },
   {
     name: "UBL (United Bank)",
+    slug: "ubl",
     logo: "/images/banks/bank_ubl.jpg",
     cardless: true,
     dailyLimit: "Rs. 250,000 / day",
     notesPerInsert: "Up to 100 notes per drop",
     fees: "Free",
-    notes: "Supports Omni and direct UBL account deposits in key city centers.",
+    notes: "Supports direct UBL and UBL Omni account cash deposits 24/7 in major cities.",
   },
 ];
 
@@ -130,7 +136,16 @@ export default function InteractiveCdmChecker() {
               </div>
               <div>
                 <div className="text-base sm:text-lg font-bold text-ink-950">
-                  {selectedBank.name} Cash Deposit Machine
+                  {selectedBank.slug ? (
+                    <Link
+                      href={`/banks/${selectedBank.slug}`}
+                      className="underline decoration-brand-200 underline-offset-2 transition hover:text-brand-600"
+                    >
+                      {selectedBank.name} Cash Deposit Machine
+                    </Link>
+                  ) : (
+                    `${selectedBank.name} Cash Deposit Machine`
+                  )}
                 </div>
                 <div className="text-xs text-ink-500 mt-0.5">{selectedBank.notes}</div>
               </div>

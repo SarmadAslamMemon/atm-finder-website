@@ -52,24 +52,27 @@ export default function CdmGuideArticlePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    mainEntityOfPage:
+      "https://atmfinder.varbox.dev/blog/cash-deposit-machine-cdm-near-me-pakistan",
     headline: "Cash Deposit Machines (CDM) in Pakistan: How to Deposit Cash 24/7 Without Bank Lines",
     description:
       "Complete guide to finding and using Cash Deposit Machines (CDMs) across Pakistan. Cardless deposit instructions, accepted notes, and 24/7 locations.",
     author: {
       "@type": "Organization",
       name: "ATM Finder Pakistan",
-      url: "https://atmfinder.varbox.dev",
+      url: "https://atmfinder.varbox.dev/",
     },
     publisher: {
       "@type": "Organization",
       name: "ATM Finder Pakistan",
+      url: "https://atmfinder.varbox.dev/",
       logo: {
         "@type": "ImageObject",
         url: "https://atmfinder.varbox.dev/images/brand/app_logo.png",
       },
     },
     datePublished: "2026-11-19",
-    dateModified: "2026-11-19",
+    dateModified: "2026-12-09",
   };
 
   const faqJsonLd = {
@@ -85,6 +88,31 @@ export default function CdmGuideArticlePage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "ATM Finder Pakistan",
+        item: "https://atmfinder.varbox.dev/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides",
+        item: "https://atmfinder.varbox.dev/blog",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Cash Deposit Machines (CDM) in Pakistan",
+        item: "https://atmfinder.varbox.dev/blog/cash-deposit-machine-cdm-near-me-pakistan",
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -95,17 +123,35 @@ export default function CdmGuideArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <article className="min-h-screen bg-canvas-soft/40 py-12 sm:py-16">
         <div className="container-wide max-w-4xl">
           {/* Breadcrumb */}
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 mb-6 transition"
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-400"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to All Guides</span>
-          </Link>
+            <Link
+              href="/"
+              className="font-bold text-brand-600 transition hover:text-brand-700"
+            >
+              ATM Finder Pakistan
+            </Link>
+            <span aria-hidden>/</span>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1 font-bold text-brand-600 transition hover:text-brand-700"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span>All Guides</span>
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-ink-600">Cash Deposit Machines (CDM)</span>
+          </nav>
 
           {/* Article Header */}
           <header className="rounded-3xl border border-canvas-border bg-white p-7 sm:p-10 shadow-xs mb-8">
@@ -240,8 +286,21 @@ export default function CdmGuideArticlePage() {
                   Looking for a Working CDM Near You?
                 </h3>
                 <p className="text-sm text-ink-500 mt-1">
-                  Use the ATM Finder app to filter specifically for bank machines with 24/7 Cash
-                  Deposit slots.
+                  Use{" "}
+                  <Link
+                    href="/"
+                    className="font-semibold text-brand-600 underline underline-offset-2"
+                  >
+                    ATM Finder Pakistan
+                  </Link>{" "}
+                  to filter specifically for{" "}
+                  <Link
+                    href="/#radar"
+                    className="font-semibold text-brand-600 underline underline-offset-2"
+                  >
+                    24/7 bank lobbies &amp; Cash Deposit slots
+                  </Link>
+                  .
                 </p>
               </div>
               <a
@@ -261,6 +320,33 @@ export default function CdmGuideArticlePage() {
                 Frequently Asked Questions
               </h2>
               <InteractiveFaqAccordion items={FAQ_ITEMS} />
+            </section>
+
+            {/* Related Guide & Homepage Authority Links */}
+            <section className="rounded-3xl border border-canvas-border bg-white p-6 sm:p-8 shadow-xs">
+              <h2 className="text-base font-bold text-ink-950 mb-3">
+                Related Pakistan Banking Resources
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-3 text-sm">
+                <Link
+                  href="/banks"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  2026 Bank ATM Withdrawal Limits &amp; Helplines (Meezan, HBL, BAHL, UBL) →
+                </Link>
+                <Link
+                  href="/blog/working-bank-atm-near-me-open-now-pakistan"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  How to Find Working Bank ATMs Near You Open Now in Pakistan →
+                </Link>
+                <Link
+                  href="/"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  ATM Finder Pakistan — Live Cash Radar &amp; 23+ Supported Banks →
+                </Link>
+              </div>
             </section>
           </div>
         </div>

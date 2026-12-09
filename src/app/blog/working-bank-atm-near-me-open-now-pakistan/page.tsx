@@ -33,14 +33,14 @@ export const metadata: Metadata = {
 };
 
 const MAJOR_NETWORKS = [
-  { name: "HBL", count: "2,100+ ATMs", logo: "/images/banks/bank_hbl.jpg" },
-  { name: "Meezan Bank", count: "1,300+ ATMs", logo: "/images/banks/bank_meezan.jpg" },
-  { name: "UBL", count: "1,400+ ATMs", logo: "/images/banks/bank_ubl.jpg" },
-  { name: "MCB Bank", count: "1,450+ ATMs", logo: "/images/banks/bank_mcb.jpg" },
-  { name: "Bank Alfalah", count: "950+ ATMs", logo: "/images/banks/bank_alfalah.jpg" },
-  { name: "Askari Bank", count: "600+ ATMs", logo: "/images/banks/bank_askari.jpg" },
+  { name: "HBL", slug: "hbl", count: "2,300+ ATMs", logo: "/images/banks/bank_hbl.jpg" },
+  { name: "Meezan Bank", slug: "meezan-bank", count: "1,376+ ATMs", logo: "/images/banks/bank_meezan.jpg" },
+  { name: "Bank AL Habib", slug: "bank-al-habib", count: "1,230+ ATMs", logo: "/images/banks/bank_alhabib.jpg" },
+  { name: "UBL", slug: "ubl", count: "1,100+ ATMs", logo: "/images/banks/bank_ubl.jpg" },
   { name: "Allied Bank", count: "1,550+ ATMs", logo: "/images/banks/bank_allied.jpg" },
   { name: "National Bank", count: "1,500+ ATMs", logo: "/images/banks/bank_nbp.jpg" },
+  { name: "MCB Bank", count: "1,450+ ATMs", logo: "/images/banks/bank_mcb.jpg" },
+  { name: "Bank Alfalah", count: "950+ ATMs", logo: "/images/banks/bank_alfalah.jpg" },
 ];
 
 const FAQ_ITEMS = [
@@ -50,11 +50,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does 1-Link charge for withdrawing from another bank's ATM?",
-    a: "Under State Bank of Pakistan (SBP) regulations, withdrawing cash from another bank's ATM via the 1-Link network incurs an Inter-Bank Fund Transfer / off-us ATM withdrawal fee of Rs. 23.44 per transaction. Using your own bank's ATM is always 100% free.",
+    a: "Under 2026 Schedules of Bank Charges across Meezan Bank, HBL, Bank AL Habib, and UBL, withdrawing cash from another bank's ATM via the 1LINK network costs Rs. 35 per transaction (plus Rs. 4.67–Rs. 5 for 1LINK balance inquiries). Using your own bank's ATM is free.",
   },
   {
     q: "What should I do if an ATM in Pakistan swallows my debit card?",
-    a: "Immediately call your bank's 24/7 emergency helpline number while standing near the machine to temporarily block your card. If the ATM is attached to an open bank branch, contact the branch operations manager with your original CNIC to retrieve the card once cleared.",
+    a: "Immediately call your bank's 24/7 emergency helpline number while standing near the machine (or use your bank's mobile app) to block your card. If the ATM is attached to an open bank branch, contact the branch operations manager with your original CNIC to retrieve the card once cleared.",
   },
   {
     q: "How can I check if an ATM has cash before driving there?",
@@ -66,24 +66,27 @@ export default function WorkingAtmArticlePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    mainEntityOfPage:
+      "https://atmfinder.varbox.dev/blog/working-bank-atm-near-me-open-now-pakistan",
     headline: "How to Find Working Bank ATMs Near You Open Now in Pakistan (Cash Guide)",
     description:
       "Guide to locating operational Bank ATMs near you open now across Pakistan. Verified cash status, avoiding 1-Link fees, and emergency helplines.",
     author: {
       "@type": "Organization",
       name: "ATM Finder Pakistan",
-      url: "https://atmfinder.varbox.dev",
+      url: "https://atmfinder.varbox.dev/",
     },
     publisher: {
       "@type": "Organization",
       name: "ATM Finder Pakistan",
+      url: "https://atmfinder.varbox.dev/",
       logo: {
         "@type": "ImageObject",
         url: "https://atmfinder.varbox.dev/images/brand/app_logo.png",
       },
     },
     datePublished: "2026-11-19",
-    dateModified: "2026-11-19",
+    dateModified: "2026-12-09",
   };
 
   const faqJsonLd = {
@@ -99,6 +102,31 @@ export default function WorkingAtmArticlePage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "ATM Finder Pakistan",
+        item: "https://atmfinder.varbox.dev/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides",
+        item: "https://atmfinder.varbox.dev/blog",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Working Bank ATMs Near You Open Now",
+        item: "https://atmfinder.varbox.dev/blog/working-bank-atm-near-me-open-now-pakistan",
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -109,17 +137,35 @@ export default function WorkingAtmArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <article className="min-h-screen bg-canvas-soft/40 py-12 sm:py-16">
         <div className="container-wide max-w-4xl">
           {/* Breadcrumb */}
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 mb-6 transition"
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-400"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to All Guides</span>
-          </Link>
+            <Link
+              href="/"
+              className="font-bold text-brand-600 transition hover:text-brand-700"
+            >
+              ATM Finder Pakistan
+            </Link>
+            <span aria-hidden>/</span>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1 font-bold text-brand-600 transition hover:text-brand-700"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span>All Guides</span>
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-ink-600">Working Bank ATMs Guide</span>
+          </nav>
 
           {/* Article Header */}
           <header className="rounded-3xl border border-canvas-border bg-white p-7 sm:p-10 shadow-xs mb-8">
@@ -189,26 +235,44 @@ export default function WorkingAtmArticlePage() {
                   Major Bank ATM Networks in Pakistan:
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {MAJOR_NETWORKS.map((bank) => (
-                    <div
-                      key={bank.name}
-                      className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-canvas-border shadow-2xs"
-                    >
-                      <div className="relative h-7 w-7 flex-shrink-0 overflow-hidden rounded-md border border-canvas-border">
-                        <Image
-                          src={bank.logo}
-                          alt={bank.name}
-                          width={28}
-                          height={28}
-                          className="h-full w-full object-cover"
-                        />
+                  {MAJOR_NETWORKS.map((bank) => {
+                    const cardInner = (
+                      <>
+                        <div className="relative h-7 w-7 flex-shrink-0 overflow-hidden rounded-md border border-canvas-border">
+                          <Image
+                            src={bank.logo}
+                            alt={bank.name}
+                            width={28}
+                            height={28}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-ink-950 truncate">
+                            {bank.name}
+                          </div>
+                          <div className="text-[10px] text-ink-400">{bank.count}</div>
+                        </div>
+                      </>
+                    );
+
+                    return bank.slug ? (
+                      <Link
+                        key={bank.name}
+                        href={`/banks/${bank.slug}`}
+                        className="flex items-center gap-2.5 rounded-xl border border-brand-200 bg-white p-2 shadow-2xs transition hover:border-brand-400 hover:bg-brand-50/40"
+                      >
+                        {cardInner}
+                      </Link>
+                    ) : (
+                      <div
+                        key={bank.name}
+                        className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-canvas-border shadow-2xs"
+                      >
+                        {cardInner}
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-ink-950 truncate">{bank.name}</div>
-                        <div className="text-[10px] text-ink-400">{bank.count}</div>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </section>
@@ -248,8 +312,20 @@ export default function WorkingAtmArticlePage() {
               </div>
 
               <p className="text-sm sm:text-base">
-                <strong>ATM Finder Pakistan</strong> solves this through crowdsourced community
-                status. When a user withdraws cash, they tap a single button to report status:
+                <Link
+                  href="/"
+                  className="font-bold text-ink-950 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-600"
+                >
+                  ATM Finder Pakistan
+                </Link>{" "}
+                solves this through crowdsourced community status across{" "}
+                <Link
+                  href="/#banks"
+                  className="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition hover:text-brand-700"
+                >
+                  23+ Pakistani bank networks
+                </Link>
+                . When a user withdraws cash, they tap a single button to report status:
                 <span className="inline-block mx-1 font-bold text-cash-600">Cash Available (🟢)</span>,
                 <span className="inline-block mx-1 font-bold text-amber-600">Low Cash (🟠)</span>, or
                 <span className="inline-block mx-1 font-bold text-red-600">No Cash (🔴)</span>.
@@ -270,7 +346,11 @@ export default function WorkingAtmArticlePage() {
                   Find Working Bank ATMs Open Now
                 </h3>
                 <p className="text-sm text-ink-500 mt-1">
-                  Locate 24/7 bank ATMs with live community cash status across 20+ Pakistani banks.
+                  Locate 24/7 bank ATMs with live community cash status across{" "}
+                  <Link href="/" className="font-semibold text-brand-600 underline underline-offset-2">
+                    23+ Pakistani banks
+                  </Link>
+                  .
                 </p>
               </div>
               <a
@@ -290,6 +370,27 @@ export default function WorkingAtmArticlePage() {
                 Frequently Asked Questions
               </h2>
               <InteractiveFaqAccordion items={FAQ_ITEMS} />
+            </section>
+
+            {/* Related Guide & Homepage Authority Links */}
+            <section className="rounded-3xl border border-canvas-border bg-white p-6 sm:p-8 shadow-xs">
+              <h2 className="text-base font-bold text-ink-950 mb-3">
+                Related Pakistan Banking Resources
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2 text-sm">
+                <Link
+                  href="/blog/cash-deposit-machine-cdm-near-me-pakistan"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  Cash Deposit Machines (CDM) in Pakistan: Deposit Cash 24/7 →
+                </Link>
+                <Link
+                  href="/"
+                  className="rounded-2xl border border-canvas-border bg-canvas-soft/60 p-4 font-semibold text-ink-900 transition hover:border-brand-300 hover:text-brand-600"
+                >
+                  ATM Finder Pakistan — Live Cash Radar &amp; Supported Banks →
+                </Link>
+              </div>
             </section>
           </div>
         </div>
