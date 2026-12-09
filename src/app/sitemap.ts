@@ -2,54 +2,55 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://atmfinder.varbox.dev";
-  const now = new Date();
+  const contentUpdated = new Date("2026-12-09T00:00:00.000Z");
+  const legalUpdated = new Date("2026-11-27T00:00:00.000Z");
 
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog/working-bank-atm-near-me-open-now-pakistan`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/blog/cash-deposit-machine-cdm-near-me-pakistan`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/support`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/delete-account`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.4,
     },

@@ -41,12 +41,50 @@ const POSTS = [
 ];
 
 export default function BlogIndexPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "ATM Finder Pakistan",
+        item: "https://atmfinder.varbox.dev/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides & Field Reports",
+        item: "https://atmfinder.varbox.dev/blog",
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-canvas-soft/40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       {/* Editorial Header */}
       <section className="border-b border-canvas-border bg-white py-14 sm:py-20">
         <div className="container-wide">
           <div className="max-w-3xl">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-4 flex items-center gap-2 text-xs font-medium text-ink-400"
+            >
+              <Link
+                href="/"
+                className="font-bold text-brand-600 transition hover:text-brand-700"
+              >
+                ATM Finder Pakistan
+              </Link>
+              <span aria-hidden>/</span>
+              <span className="text-ink-600">Guides</span>
+            </nav>
+
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-600 mb-3">
               <BookOpen className="h-4 w-4" />
               <span>Guides &amp; Field Reports</span>
@@ -55,7 +93,14 @@ export default function BlogIndexPage() {
               ATM &amp; Cash Insights for Pakistan
             </h1>
             <p className="mt-4 text-base text-ink-500 sm:text-lg leading-relaxed">
-              Field-tested guides to finding working Bank ATMs near you open now, locating 24/7 Cash
+              Field-tested guides from{" "}
+              <Link
+                href="/"
+                className="font-semibold text-ink-900 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-600"
+              >
+                ATM Finder Pakistan
+              </Link>{" "}
+              on finding working bank ATMs near you open now, locating 24/7 Cash
               Deposit Machines (CDMs), and navigating bank services without wasted trips.
             </p>
           </div>
@@ -115,10 +160,10 @@ export default function BlogIndexPage() {
                 Locate working Bank ATMs in real-time
               </h3>
               <p className="mt-3 text-sm text-ink-300 leading-relaxed">
-                Check recent community-reported cash status, filter by HBL, Meezan, UBL, MCB, and 20+
+                Check recent community-reported cash status, filter by HBL, Meezan, UBL, MCB, and 23+
                 banks, and get turn-by-turn directions directly on your phone.
               </p>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="https://play.google.com/store/apps/details?id=dev.varbox.atmfinder"
                   target="_blank"
@@ -128,6 +173,13 @@ export default function BlogIndexPage() {
                   <ArrowDownToLine className="h-4 w-4" />
                   <span>Get on Google Play</span>
                 </a>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                >
+                  <span>Explore ATM Finder Features</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
